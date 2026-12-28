@@ -26,22 +26,24 @@ p{margin:0;padding:0 24px;text-align:center}
 <p id="opening" hidden>Opening Piggy…</p>
 <p id="tip" hidden>To install: on iPhone tap Share, then Add to Home Screen. On Android open the browser menu and choose Install or Add to Home Screen.</p>
 <script>
-// From the installed icon the app opens by itself. In a normal tab the page stays, so it can be installed.
-var open = document.getElementById('open');
-var opening = document.getElementById('opening');
-var tip = document.getElementById('tip');
-var installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-if (installed) {
-  open.hidden = true;
-  opening.hidden = false;
-  setTimeout(function () {
-    open.hidden = false;
-    opening.hidden = true;
-  }, 4000);
-  location.replace(open.href);
-} else {
-  tip.hidden = false;
-}
+(function () {
+  // From the installed icon the app opens by itself. In a normal tab the page stays, so it can be installed.
+  var open = document.getElementById('open');
+  var opening = document.getElementById('opening');
+  var tip = document.getElementById('tip');
+  var installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (installed) {
+    open.hidden = true;
+    opening.hidden = false;
+    setTimeout(function () {
+      open.hidden = false;
+      opening.hidden = true;
+    }, 4000);
+    location.replace(open.href);
+  } else {
+    tip.hidden = false;
+  }
+})();
 </script>
 </body>
 </html>
